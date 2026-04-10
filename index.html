@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Panel Hosting fizmarket</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: black;
+    color: white;
+}
+
+/* LOADING */
+#loading {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    color: yellow;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 30px;
+    z-index: 999;
+}
+
+/* HEADER */
+header {
+    background: #111;
+    padding: 15px;
+    text-align: center;
+    font-size: 22px;
+    color: yellow;
+    font-weight: bold;
+}
+
+/* JAM */
+#clock {
+    text-align: center;
+    margin: 10px;
+    font-size: 14px;
+}
+
+/* CONTAINER */
+.container {
+    padding: 15px;
+}
+
+/* PRODUK */
+.product {
+    background: #111;
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 10px;
+    border: 1px solid yellow;
+    transition: 0.3s;
+}
+
+.product:hover {
+    transform: scale(1.02);
+}
+
+/* JUDUL */
+.product h3 {
+    color: yellow;
+}
+
+/* FORM */
+form {
+    background: #111;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin: 5px 0;
+    border: none;
+    border-radius: 5px;
+}
+
+button {
+    width: 100%;
+    padding: 12px;
+    background: yellow;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* QRIS */
+#qris {
+    display: none;
+    text-align: center;
+    margin-top: 15px;
+}
+
+#qris img {
+    width: 220px;
+    border-radius: 10px;
+}
+
+/* FOOTER */
+footer {
+    text-align: center;
+    margin: 20px;
+    font-size: 12px;
+}
+</style>
+
+</head>
+<body>
+
+<!-- LOADING -->
+<div id="loading">Loading...</div>
+
+<header>Panel Hosting fizmarket</header>
+
+<div id="clock"></div>
+
+<div class="container">
+
+<!-- PRODUK -->
+<div class="product">
+<h3>Jasteb Biasa</h3>
+<p>40 Result : Rp 4.000</p>
+<p>50 Result : Rp 5.000</p>
+<p>60 Result : Rp 6.000</p>
+<p>70 Result : Rp 7.000</p>
+<p>80 Result : Rp 8.000</p>
+<p>90 Result : Rp 9.000</p>
+</div>
+
+<div class="product">
+<h3>Jasteb Premium</h3>
+<p>100 Result : Rp 10.000</p>
+<p>200 Result : Rp 20.000</p>
+<p>300 Result : Rp 30.000</p>
+<p>400 Result : Rp 40.000</p>
+<p>500 Result : Rp 50.000</p>
+</div>
+
+<div class="product">
+<h3>Sewa Panel Jasteb Premium</h3>
+<p>3 Hari : Rp 5.000</p>
+<p>7 Hari : Rp 10.000</p>
+<p>1 Bulan : Rp 15.000</p>
+</div>
+
+<!-- FORM -->
+<form onsubmit="prosesPesanan(event)">
+<h3>Isi Data Diri & Pilih Produk</h3>
+
+<input type="text" id="nama" placeholder="Nama" required>
+<input type="email" id="email" placeholder="Email" required>
+
+<select id="produk" required>
+<option value="">-- Pilih Produk --</option>
+
+<optgroup label="Jasteb Biasa">
+<option value="40 Result - Rp 4.000">40 Result - Rp 4.000</option>
+<option value="50 Result - Rp 5.000">50 Result - Rp 5.000</option>
+<option value="60 Result - Rp 6.000">60 Result - Rp 6.000</option>
+<option value="70 Result - Rp 7.000">70 Result - Rp 7.000</option>
+<option value="80 Result - Rp 8.000">80 Result - Rp 8.000</option>
+<option value="90 Result - Rp 9.000">90 Result - Rp 9.000</option>
+</optgroup>
+
+<optgroup label="Jasteb Premium">
+<option value="100 Result - Rp 10.000">100 Result - Rp 10.000</option>
+<option value="200 Result - Rp 20.000">200 Result - Rp 20.000</option>
+<option value="300 Result - Rp 30.000">300 Result - Rp 30.000</option>
+<option value="400 Result - Rp 40.000">400 Result - Rp 40.000</option>
+<option value="500 Result - Rp 50.000">500 Result - Rp 50.000</option>
+</optgroup>
+
+<optgroup label="Sewa Panel Jasteb Premium">
+<option value="3 Hari - Rp 5.000">3 Hari - Rp 5.000</option>
+<option value="7 Hari - Rp 10.000">7 Hari - Rp 10.000</option>
+<option value="1 Bulan - Rp 15.000">1 Bulan - Rp 15.000</option>
+</optgroup>
+
+</select>
+
+<button type="submit">Pesan Sekarang</button>
+</form>
+
+<!-- QRIS -->
+<div id="qris">
+<h3>Scan QRIS</h3>
+<img src="https://image2url.com/r2/default/images/1775056109222-c9c77b23-53b4-4097-90c3-bdf097d879a7.jpg">
+</div>
+
+</div>
+
+<footer>© fizmarket</footer>
+
+<script>
+// LOADING 3 DETIK
+setTimeout(() => {
+    document.getElementById("loading").style.display = "none";
+}, 3000);
+
+// JAM + TANGGAL
+function updateClock() {
+    let now = new Date();
+    let hari = ["Minggu","Senin","Selasa","Rabu","Kamis","Jumat","Sabtu"];
+    let tanggal = now.getDate();
+    let bulan = now.getMonth() + 1;
+    let tahun = now.getFullYear();
+    let jam = now.toLocaleTimeString();
+
+    document.getElementById("clock").innerHTML =
+        hari[now.getDay()] + ", " + tanggal + "/" + bulan + "/" + tahun + " | " + jam;
+}
+setInterval(updateClock, 1000);
+
+// PROSES PESANAN
+function prosesPesanan(e) {
+    e.preventDefault();
+
+    let nama = document.getElementById("nama").value;
+    let email = document.getElementById("email").value;
+    let produk = document.getElementById("produk").value;
+
+    if(nama && email && produk !== ""){
+        document.getElementById("qris").style.display = "block";
+
+        let pesan = `Halo Admin,%0A%0A*ORDER PANEL FIZMARKET*%0A%0ANama: ${nama}%0AEmail: ${email}%0AProduk: ${produk}`;
+
+        setTimeout(() => {
+            window.open(`https://wa.me/6283172916537?text=${pesan}`, "_blank");
+        }, 2000);
+    } else {
+        alert("Harap isi semua data!");
+    }
+}
+</script>
+
+</body>
+</html>
